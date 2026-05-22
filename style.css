@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #0a0a0a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  width: 420px;
+  height: 340px;
+  perspective: 1200px;
+  transition: transform 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.03);
+  filter: drop-shadow(0 0 25px rgba(255, 90, 0, 0.45));
+}
+
+.content {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.more {
+  display: none;
+}
+.more:checked ~ .content {
+  transform: rotateY(180deg);
+}
+
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.front {
+  background-size: cover;
+  background-position: center;
+}
+.front:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.75), rgba(255, 90, 0, 0.25));
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: white;
+}
+
+h2 {
+  margin: 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.rating {
+  margin: 10px 0;
+  color: #ffb347;
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: #111;
+  border: 1px solid rgba(255, 90, 0, 0.4);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+}
+.info span {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #ff5a00;
+  margin-right: 10px;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-top: 10px;
+}
+
+.price {
+  margin-top: auto;
+  color: #ff5a00;
+  font-weight: bold;
+}
+
+.button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  border: 2px solid #ff5a00;
+  color: white;
+  display: inline-block;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: 0.3s;
+  text-align: center;
+}
+.button:hover {
+  background: #ff5a00;
+  color: black;
+}
+.button.return {
+  margin-top: auto;
+}/*# sourceMappingURL=style.css.map */
